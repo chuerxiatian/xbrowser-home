@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, minimal-ui">
+<title>主页</title>
+<link rel="stylesheet" href="./homepage.css">
+</head><body>
+
+<div class="bg-image"></div>
+<div id="content">
+<div class="glass-panel"><div class="time-row"><span id="time">--:--</span><div class="date-col"><div class="period-row"><span id="time-emoji"></span><span id="time-period-text"></span></div><span id="date"></span></div></div><div class="progress-wrap"><div id="timeprobg"><div id="timepro"></div></div></div><div class="theme-dots" id="themeDots"><span class="theme-dot active" data-theme="white" style="background:#bbb"></span><span class="theme-dot" data-theme="purple" style="background:#b496ff"></span><span class="theme-dot" data-theme="blue" style="background:#6cb4ee"></span><span class="theme-dot" data-theme="mint" style="background:#4ecdc4"></span><span class="theme-dot" data-theme="coral" style="background:#ff6b6b"></span><span class="theme-dot" data-theme="amber" style="background:#f0a050"></span><span class="theme-dot" data-theme="dark" style="background:#3a3a3c"></span><span class="transparent-toggle" id="transparentToggle"></span></div></div>
+</div>
+
+<div id="bookmark_part">
+  <div id="box_container">
+
+    <div class="box">
+      <p class="title" aria-hidden="true" style="background:#c7bb5c;">Y</p>
+      <div class="overlay" style="background: url('./icon/m.youtube.com.png') no-repeat;background-size: cover;background-position:center center;"></div>
+      <p class="url" aria-hidden="true">YouTube</p>
+      <a href="https://m.youtube.com" title="YouTube"></a>
+    </div>
+
+    <div class="box">
+      <p class="title" aria-hidden="true" style="background:#5b5e89;">D</p>
+      <div class="overlay" style="background: url('./icon/download.deepseek.com.png') no-repeat;background-size: cover;background-position:center center;"></div>
+      <p class="url" aria-hidden="true">DeepSeek</p>
+      <a href="https://chat.deepseek.com" title="DeepSeek"></a>
+    </div>
+
+    <div class="box">
+      <p class="title" aria-hidden="true" style="background:#add2bd;">哔</p>
+      <div class="overlay" style="background: url('./icon/m.bilibili.com.png') no-repeat;background-size: cover;background-position:center center;"></div>
+      <p class="url" aria-hidden="true">哔哩哔哩</p>
+      <a href="https://m.bilibili.com" title="哔哩哔哩"></a>
+    </div>
+
+    <div class="box">
+      <p class="title" aria-hidden="true" style="background:#1b1b1b;">G</p>
+      <div class="overlay" style="background: url('./icon/github.com.png') no-repeat;background-size: cover;background-position:center center;"></div>
+      <p class="url" aria-hidden="true">GitHub</p>
+      <a href="https://github.com" title="GitHub"></a>
+    </div>
+
+    <div class="box">
+      <p class="title" aria-hidden="true" style="background:#2299dd;">T</p>
+      <div class="overlay" style="background: url('./icon/t.me.png') no-repeat;background-size: cover;background-position:center center;"></div>
+      <p class="url" aria-hidden="true">Telegram</p>
+      <a href="https://t.me" title="Telegram"></a>
+    </div>
+
+  </div>
+</div>
+<script type="text/javascript">
+/* 天气：通过 wttr.in 的 JSON 接口获取（不依赖密钥，失败时静默隐藏） */
+var WX_CITY = "hangzhou";
+var WX_DESC = {
+  113:"☀️ 晴", 116:"🌤️ 晴间多云", 119:"⛅ 多云", 122:"☁️ 阴",
+  143:"🌫️ 薄雾", 176:"🌦️ 局部阵雨", 179:"🌨️ 局部阵雪", 182:"🌧️ 局部雨夹雪",
+  185:"🌧️ 局部冻毛毛雨", 200:"⛈️ 局部雷雨", 227:"❄️ 吹雪", 230:"❄️ 暴风雪",
+  248:"🌫️ 雾", 260:"🌫️ 冻雾", 263:"🌦️ 零星毛毛雨", 266:"🌦️ 毛毛雨",
+  281:"🌧️ 冻毛毛雨", 284:"🌧️ 强冻毛毛雨", 293:"🌦️ 零星小雨", 296:"🌦️ 小雨",
+  299:"🌦️ 间歇中雨", 302:"🌧️ 中雨", 305:"🌧️ 间歇大雨", 308:"🌧️ 大雨",
+  311:"🌧️ 小雨夹冻雨", 314:"🌧️ 中到大雨夹冻雨", 317:"🌧️ 小雨夹雪", 320:"🌨️ 中到大雨夹雪",
+  323:"❄️ 小雪", 326:"❄️ 小到中雪", 329:"❄️ 中雪", 332:"❄️ 中到大雪",
+  335:"❄️ 大雪", 338:"❄️ 暴雪", 350:"🌧️ 冰粒", 353:"🌦️ 阵雨", 356:"🌧️ 强阵雨",
+  359:"🌧️ 暴雨", 362:"🌧️ 阵雨夹冻雨", 365:"🌧️ 阵雨夹冻雨", 368:"🌨️ 阵雪",
+  371:"❄️ 强阵雪", 374:"🌧️ 阵冰粒", 377:"🌧️ 强冰粒", 386:"⛈️ 局部雷阵雨",
+  389:"⛈️ 雷阵雨", 392:"❄️ 局部雷雪", 395:"❄️ 强雷雪",
+  0:"☀️ 晴", 1:"🌤️ 晴间多云", 2:"⛅ 多云", 3:"☁️ 阴", 45:"🌫️ 雾", 48:"🌫️ 雾凇",
+  51:"🌦️ 小毛毛雨", 53:"🌦️ 毛毛雨", 55:"🌧️ 大毛毛雨", 61:"🌦️ 小雨", 63:"🌦️ 中雨",
+  65:"🌧️ 大雨", 71:"❄️ 小雪", 73:"❄️ 中雪", 75:"❄️ 大雪", 77:"🌨️ 雪粒",
+  80:"🌦️ 阵雨", 81:"🌦️ 强阵雨", 82:"⛈️ 暴雨", 85:"❄️ 阵雪", 86:"❄️ 强阵雪",
+  95:"⛈️ 雷阵雨", 96:"⛈️ 雷阵雨伴冰雹", 99:"⛈️ 强雷阵雨伴冰雹"
+};
+function loadWeather(){
+  var el=document.getElementById("weather");
+  if(!navigator.onLine){el.style.display="none";return;}
+  var x=new XMLHttpRequest();
+  x.timeout=8000;
+  x.onreadystatechange=function(){
+    if(x.readyState!==4) return;
+    if(x.status!==200){el.style.display="none";return;}
+    try{
+      var j=JSON.parse(x.responseText);
+      var c=j.current_condition&&j.current_condition[0];
+      if(!c){el.style.display="none";return;}
+      var code=parseInt(c.weatherCode,10);
+      var desc=WX_DESC[code]||(c.lang_zh&&c.lang_zh[0]&&c.lang_zh[0].value)||"";
+      var t=c.temp_C;
+      el.textContent=desc+"  "+t+"°C";
+      el.style.display="block";
+    }catch(e){el.style.display="none";}
+  };
+  x.onerror=function(){el.style.display="none";};
+  x.ontimeout=function(){el.style.display="none";};
+  try{
+    x.open("GET","https://wttr.in/"+WX_CITY+"?format=j1",true);
+    x.send();
+  }catch(e){el.style.display="none";}
+}
+var wzEl=document.getElementById('weather');
+if(wzEl) wzEl.style.display='none';
+loadWeather();
+setInterval(loadWeather, 15*60*1000);
+</script>
+<script>
+(function(){'use strict';var timeEl=document.getElementById('time');var dateEl=document.getElementById('date');var progressFill=document.getElementById('timepro');var themeDots=document.getElementById('themeDots');var emojiEl=document.getElementById('time-emoji');var periodTextEl=document.getElementById('time-period-text');var htmlEl=document.documentElement;var currentTheme=localStorage.getItem('via_home_theme')||'white';function setTheme(key){currentTheme=key;localStorage.setItem('via_home_theme',key);htmlEl.setAttribute('data-theme',key);themeDots.querySelector('.active').classList.remove('active');themeDots.querySelector('[data-theme="'+key+'"]').classList.add('active')}setTheme(currentTheme);themeDots.addEventListener('touchstart',function(e){var dot=e.target.closest('.theme-dot');if(!dot)return;e.preventDefault();e.stopPropagation();setTheme(dot.getAttribute('data-theme'))},{passive:false});themeDots.addEventListener('click',function(e){var dot=e.target.closest('.theme-dot');if(!dot)return;e.stopPropagation();setTheme(dot.getAttribute('data-theme'))});var weekDays=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];var lastMinutes=-1,lastDateKey='',lastPeriod='';function padZero(n){return(n<10?'0':'')+n}function updateDisplay(now){var m=now.getMinutes();if(m!==lastMinutes){timeEl.textContent=padZero(now.getHours())+':'+padZero(m);lastMinutes=m}var dk=now.getMonth()+'-'+now.getDate();if(dk!==lastDateKey){dateEl.textContent=weekDays[now.getDay()]+' '+(now.getMonth()+1)+'月'+now.getDate()+'日';lastDateKey=dk}var pct=((now.getSeconds()+now.getMilliseconds()/1000)/60)*100;progressFill.style.width=Math.min(100,Math.max(0,pct))+'%';progressFill.classList.toggle('is-empty',pct<0.1);var p=getPeriodInfo(now.getHours());if(p.e!==lastPeriod){emojiEl.textContent=p.e;periodTextEl.textContent=p.t;lastPeriod=p.e}}function getPeriodInfo(h){if(h>=5&&h<8)return{e:'',t:'晨光初现'};if(h>=8&&h<12)return{e:'☀️',t:'元气满满'};if(h>=12&&h<14)return{e:'',t:'午间小憩'};if(h>=14&&h<17)return{e:'️',t:'午后时光'};if(h>=17&&h<19)return{e:'',t:'落日余晖'};if(h>=19&&h<22)return{e:'',t:'放松一刻'};return{e:'',t:'夜深人静'}}var rafId;function tick(){updateDisplay(new Date());rafId=requestAnimationFrame(tick)}tick();window.cleanupViaHome=function(){if(rafId)cancelAnimationFrame(rafId)};
+
+// ===== 新增：透明模式控制 =====
+var toggleBtn = document.getElementById('transparentToggle');
+var isTransparent = localStorage.getItem('via_home_transparent') === 'true';
+
+function setTransparent(enabled) {
+  isTransparent = enabled;
+  localStorage.setItem('via_home_transparent', enabled ? 'true' : 'false');
+  htmlEl.classList.toggle('transparent-mode', enabled);
+  toggleBtn.classList.toggle('active', enabled);
+}
+
+setTransparent(isTransparent);
+
+toggleBtn.addEventListener('touchstart', function(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  setTransparent(!isTransparent);
+}, {passive:false});
+
+toggleBtn.addEventListener('click', function(e) {
+  e.stopPropagation();
+  setTransparent(!isTransparent);
+});
+})();
+</script>
+</body></html>
